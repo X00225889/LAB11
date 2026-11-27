@@ -1,0 +1,17 @@
+name: Bash CI
+
+on:
+  push:
+    paths:
+      - '**.sh'
+
+jobs:
+  bash-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: ShellCheck
+        uses: ludeeus/action-shellcheck@master
